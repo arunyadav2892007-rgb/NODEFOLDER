@@ -1,0 +1,119 @@
+.movie-details {
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  color: white;
+  display: flex;
+  align-items: center;
+}
+
+.details-content {
+  margin-left: 4%;
+  max-width: 600px;
+  padding-top: 100px; /* Account for navbar */
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ccc;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  transition: color 0.3s;
+}
+
+.back-btn:hover {
+  color: white;
+}
+
+.details-title {
+  font-size: 4rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.details-meta {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.match {
+  color: #46d369;
+  font-weight: 600;
+}
+
+.age-rating, .hd {
+  border: 1px solid rgba(255,255,255,0.4);
+  padding: 0 0.4rem;
+  font-size: 0.9rem;
+  border-radius: 3px;
+}
+
+.details-overview {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  color: #fff;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+.details-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.btn-play {
+  background-color: white;
+  color: black;
+  border: none;
+  border-radius: 4px;
+  padding: 0.8rem 2.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-play:hover {
+  background-color: rgba(255,255,255,0.75);
+}
+
+.btn-circle {
+  background-color: transparent;
+  color: white;
+  border: 2px solid rgba(255,255,255,0.5);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-circle:hover {
+  border-color: white;
+  background-color: rgba(255,255,255,0.1);
+}
+
+@media (max-width: 768px) {
+  .details-title {
+    font-size: 2.5rem;
+  }
+  
+  .details-overview {
+    font-size: 1rem;
+  }
+}

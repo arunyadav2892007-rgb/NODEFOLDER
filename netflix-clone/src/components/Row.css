@@ -1,0 +1,102 @@
+.row {
+  color: white;
+  margin-left: 4%;
+  margin-top: 1rem;
+}
+
+.row h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.row-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.row-posters {
+  display: flex;
+  overflow-y: hidden;
+  overflow-x: scroll;
+  padding: 20px 0;
+  scroll-behavior: smooth;
+  width: 100%;
+}
+
+.row-posters::-webkit-scrollbar {
+  display: none;
+}
+
+.row-poster {
+  width: 100%;
+  object-fit: contain;
+  max-height: 120px;
+  margin-right: 10px;
+  transition: transform 450ms;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.row-poster:hover {
+  transform: scale(1.08);
+  z-index: 10;
+}
+
+.row-posterLarge {
+  max-height: 250px;
+}
+
+.row-posterLarge:hover {
+  transform: scale(1.09);
+}
+
+.slider-arrow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40px;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s;
+  height: 100%;
+}
+
+.row-wrapper:hover .slider-arrow {
+  opacity: 1;
+}
+
+.slider-arrow:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.slider-arrow svg {
+  font-size: 1.5rem;
+  color: white;
+}
+
+.slider-arrow.left {
+  left: -4%;
+}
+
+.slider-arrow.right {
+  right: 0;
+}
+
+@media (max-width: 768px) {
+  .row-poster {
+    max-height: 100px;
+  }
+  .row-posterLarge {
+    max-height: 200px;
+  }
+  .slider-arrow {
+    display: none;
+  }
+}
