@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { FaSearch, FaBell, FaUserCircle } from 'react-icons/fa';
 import './Navbar.css';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isSearchActive, setIsSearchActive] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,6 +21,22 @@ const Navbar = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const handleSearchSubmit = (e) => {
+    if (e) e.preventDefault();
+    if (searchQuery.trim()) {
+      navigate(`/search?q=${encodeURIComponent(searchQuery)}`);
+      setIsSearchActive(false);
+    }
+  };
+
+  const handleSearchIconClick = () => {
+    if (isSearchActive && searchQuery.trim()) {
+      handleSearchSubmit();
+    } else {
+      setIsSearchActive(!isSearchActive);
+    }
+  };
 
   return (
     <nav className={`navbar ${isScrolled ? 'nav-dark' : ''}`}>
@@ -35,12 +54,31 @@ const Navbar = () => {
           </ul>
         </div>
         <div className="nav-right">
-          <FaSearch className="nav-icon" />
+          <div className={`nav-search ${isSearchActive ? 'active' : ''}`}>
+            <FaSearch 
+              className="nav-icon" 
+              onClick={handleSearchIconClick} 
+            />
+            <form onSubmit={handleSearchSubmit}>
+              <input 
+                type="text" 
+                placeholder="Titles, people, genres"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onBlur={() => !searchQuery && setIsSearchActive(false)}
+                className={isSearchActive ? 'active' : ''}
+              />
+            </form>
+          </div>
           <span>KIDS</span>
           <FaBell className="nav-icon" />
           <div className="nav-profile">
             <FaUserCircle className="nav-icon profile-icon" />
-            <div className="dropdown"></div>
+            <div className="dropdown">
+              <Link to="/account" className="dropdown-link">Account</Link>
+              <a href="#" className="dropdown-link">Help Center</a>
+              <a href="#" className="dropdown-link">Sign out of Netflix</a>
+            </div>
           </div>
         </div>
       </div>

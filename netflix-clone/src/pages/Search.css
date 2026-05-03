@@ -1,0 +1,77 @@
+.search-page {
+  padding: 100px 4% 40px;
+  min-height: 100vh;
+  background-color: #111;
+  color: white;
+}
+
+.search-header {
+  margin-bottom: 30px;
+}
+
+.search-header h1 {
+  font-size: 2rem;
+  font-weight: 500;
+  color: #e5e5e5;
+}
+
+.search-loading, .search-empty {
+  text-align: center;
+  padding: 50px 0;
+  font-size: 1.2rem;
+  color: #999;
+}
+
+.search-empty p {
+  margin-bottom: 10px;
+}
+
+.search-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.search-card {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: transform 0.2s ease-in-out;
+  text-decoration: none;
+  color: white;
+}
+
+.search-card:hover {
+  transform: scale(1.05);
+  z-index: 2;
+}
+
+.search-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.search-card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+  padding: 20px 10px 10px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.search-card:hover .search-card-info {
+  opacity: 1;
+}
+
+.search-card-info h3 {
+  margin: 0;
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
